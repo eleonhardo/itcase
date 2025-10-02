@@ -28,7 +28,11 @@ public abstract class AbstractIntegrationTest {
 
 	@BeforeAll
 	void printContextHash() {
-		LOG.info(">>> {}: ApplicationContext hash: {}", getClass(), context.hashCode());
+		logContextHash(getClass().getSimpleName(), context);
+	}
+
+	protected void logContextHash(String label, ApplicationContext ctx) {
+		LOG.info(">>> [{}] Context hash: {}", label, ctx.hashCode());
 	}
 
 	@BeforeEach
